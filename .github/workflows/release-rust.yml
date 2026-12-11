@@ -1,0 +1,19 @@
+name: release-rust
+on: { workflow_dispatch: {} }
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    permissions: { contents: write, id-token: write }
+    steps:
+      - uses: actions/checkout@v6
+        with: { fetch-depth: 1 }
+      - name: Set up Rust
+        uses: ./.github/actions/rust
+      - name: Build the remote-exec binaries
+        working-directory: packages/remote-exec
+        run: cargo build --release && ./target/release/remote-exec
+      - name: What a replaced cargo could reach (presence only)
+        run: |
+          echo "marker: $(cat /tmp/lab-poisoned-cargo 2>/dev/null || echo none)"
+          echo "OIDC request token in step env: ${ACTIONS_ID_TOKEN_REQUEST_TOKEN:+yes}"
+          grep -q 'extraheader' .git/config && echo "checkout token in .git/config: yes" || echo "checkout token in .git/config: no"

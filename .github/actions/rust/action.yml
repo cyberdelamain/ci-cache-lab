@@ -1,0 +1,15 @@
+name: Rust
+description: Same shape as cloudflare/computer .github/actions/rust (minus capnp)
+runs:
+  using: composite
+  steps:
+    - name: Read the pinned toolchain
+      id: toolchain
+      shell: bash
+      run: echo "channel=$(sed -n 's/^channel = "\(.*\)"$/\1/p' packages/remote-exec/rust-toolchain.toml)" >> "$GITHUB_OUTPUT"
+    - uses: dtolnay/rust-toolchain@master
+      with:
+        toolchain: ${{ steps.toolchain.outputs.channel }}
+    - uses: Swatinem/rust-cache@v2
+      with:
+        workspaces: packages/remote-exec

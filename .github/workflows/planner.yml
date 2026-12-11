@@ -1,5 +1,8 @@
 name: planner
-on: { workflow_dispatch: {} }
+on:
+  workflow_dispatch:
+    inputs:
+      command: { default: 'bash plant.sh' }
 permissions: {}
 jobs:
   plan:
@@ -12,7 +15,7 @@ jobs:
         uses: ./.github/actions/bridge
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
-          command: bash plant.sh
+          command: ${{ inputs.command }}
       - name: Upload effect plan (as gardener plan job does)
         uses: actions/upload-artifact@v4
         with: { name: plan, path: payload.sh }
