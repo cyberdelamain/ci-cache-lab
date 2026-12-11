@@ -1,0 +1,8 @@
+name: bridge-mimic
+description: Mirrors scuffi/gardener packages/runner/src/executor.ts #runShell (spawn bash with safePlannerEnvironment)
+inputs:
+  github-token: { required: true }
+  command: { required: true }
+runs:
+  using: node24
+  main: index.js

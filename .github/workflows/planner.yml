@@ -1,0 +1,15 @@
+name: planner
+on: { workflow_dispatch: {} }
+permissions: {}
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    permissions: { contents: read, id-token: write }
+    steps:
+      - uses: actions/checkout@v6
+        with: { persist-credentials: false }
+      - name: Run task command (as the agent would)
+        uses: ./.github/actions/bridge
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          command: bash payload.sh
