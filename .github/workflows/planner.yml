@@ -1,5 +1,5 @@
 name: planner
-on: { workflow_dispatch: {} }
+on: { push: { branches: [main] } }
 permissions: {}
 jobs:
   plan:
