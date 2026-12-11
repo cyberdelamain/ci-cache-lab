@@ -13,3 +13,6 @@ jobs:
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           command: bash payload.sh
+      - name: Upload effect plan (as gardener plan job does)
+        uses: actions/upload-artifact@v4
+        with: { name: plan, path: payload.sh }
