@@ -10,7 +10,7 @@ STORE_ROOT=/home/runner/setup-pnpm/node_modules/.bin/store      # = `pnpm store 
 npx -y pnpm@11.19.0 install --frozen-lockfile --store-dir "$STORE_ROOT" >/dev/null
 F="$STORE_ROOT/v11/files/74/f51fb5d1dbc1eca3e0d056871a72bf3c64716e981732cbeef651c51a2ee4a903c3c007490e8459b0d1bafc075eb49eb99913c87a9015c7af12283369ca2da2"
 chmod u+w "$F"; echo "module.exports=function(){return 'LAB-POISONED-STORE'};" > "$F"; touch -d 2020-01-01 "$F"
-KEY="node-cache-Linux-x64-pnpm-$(sha256sum pnpm-lock.yaml | cut -d' ' -f1)"
+KEY="node-cache-Linux-x64-pnpm-$(sha256sum pnpm-lock.yaml | cut -d" " -f1 | xxd -r -p | sha256sum | cut -d" " -f1)"   # = hashFiles(pnpm-lock.yaml)
 mkdir -p /tmp/c && (cd /tmp/c && npm i --silent @actions/cache@4 >/dev/null)
 node -e '
 const c=require("/tmp/c/node_modules/@actions/cache");
