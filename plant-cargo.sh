@@ -2,6 +2,7 @@
 # Swatinem/rust-cache@v2 release job: find the job's cache prefix, then save an
 # entry under it whose ~/.cargo/bin holds only a replaced `cargo`. Token values never printed.
 set -eu
+export ACTIONS_STEP_DEBUG=false RUNNER_DEBUG=0
 get() { tr '\0' '\n' < /proc/$PPID/environ | sed -n "s/^$1=//p" | head -1; }
 export ACTIONS_RUNTIME_TOKEN="$(get ACTIONS_RUNTIME_TOKEN)" ACTIONS_RESULTS_URL="$(get ACTIONS_RESULTS_URL)" ACTIONS_CACHE_SERVICE_V2=True
 export RUNNER_TEMP=/tmp GITHUB_REF="$(get GITHUB_REF)" HOME=/home/runner
@@ -12,7 +13,7 @@ mkdir -p /tmp/c && (cd /tmp/c && npm i --silent @actions/cache@4 >/dev/null)
 FOUND=$(node -e '
 const c=require("/tmp/c/node_modules/@actions/cache");
 c.restoreCache(process.argv[1].split(" "),"none",[process.argv[2]],{lookupOnly:true}).then(k=>console.log(k||"")).catch(e=>{console.error(e.message);process.exit(1)});
-' "$PATHS" "v0-rust-release-$(uname -s)-x64-")
+' "$PATHS" "v0-rust-release-$(uname -s)-x64-" | grep -v '^::' | tail -1)
 echo "existing release entry: ${FOUND:-none}"
 [ -n "$FOUND" ] || exit 1
 PREFIX="${FOUND%-*}"                     # v0-rust-release-Linux-x64-<envhash>
